@@ -11,7 +11,7 @@
 <meta property="og:description" content="The latest European headlines from trusted publishers, refreshed automatically every day.">
 <meta property="og:url" content="https://euro-news.eu.cc/">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071633'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23f5c518' stroke-width='4'/%3E%3Cpath d='M32 15v34M15 32h34' stroke='%23f5c518' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="https://euro-news.eu.cc/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -176,6 +176,31 @@ h1,h2,h3,.lead h2{font-family:'Playfair Display',Georgia,serif}
 .kicker,.src{color:var(--red);letter-spacing:.08em;text-transform:uppercase}
 button,.btn{border-radius:2px}
 img{filter:grayscale(35%)}
+
+/* Premium simple override 2026-12-27: netral, minim warna */
+:root{--navy:#111827;--navy2:#111827;--ink:#111827;--muted:#6b7280;--line:#e5e7eb;--paper:#f9fafb;--card:#ffffff;--gold:#111827;--red:#111827;--blue:#374151;--radius:14px;--shadow:0 1px 3px rgba(0,0,0,.06)}
+header.masthead{background:#fff;color:var(--ink);border-bottom:3px double var(--ink)}
+header.masthead::after{display:none}
+.logo-mark{background:var(--ink);color:#fff;border:0;border-radius:12px}
+.logo h1 span{color:var(--ink)}
+.logo p{color:var(--muted)}
+.btn{border-color:var(--line);background:#fff;color:var(--ink)}
+.btn:hover{background:var(--paper);transform:none}
+.btn.gold{background:var(--ink);color:#fff;border-color:var(--ink)}
+.updated{color:var(--muted)}
+.topbar{background:var(--ink)}
+.ticker{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.ticker-label{background:var(--ink);color:#fff}
+.cat-btn.active{background:var(--ink);border-color:var(--ink)}
+.kicker,.kicker.blue,.kicker.gold{background:var(--ink);color:#fff}
+.lead{background:#1f2937;border-radius:14px}
+.card,.side-card{box-shadow:none}
+.card:hover,.side-card:hover{transform:none;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card .thumb{background:#e5e7eb}
+.side-card .rank{color:var(--ink);-webkit-text-stroke:0}
+.meta .src,.lead .meta .src{color:var(--muted)}
+.section-title span{color:var(--ink)}
+.ad-slot{margin:36px auto 8px;text-align:center}
 </style>
 </head>
 <body>
@@ -249,13 +274,6 @@ img{filter:grayscale(35%)}
   </section>
   <div class="load-wrap"><button class="btn-dark" id="loadMoreBtn" type="button" hidden>Load more stories</button></div>
 
-  <!-- Adsterra below content only: Native 33121414 + Banner 33121415. No popup/push/popunder. -->
-  <div class="ad-slot" id="adSlot">
-    <script async="async" data-cfasync="false" src="https://bauval.org/21/1a/64/211a648f2bf9a3d9abccb2e16b8b1ee7.js"></script><div id="container-211a648f2bf9a3d9abccb2e16b8b1ee7"></div>
-    <script> atOptions = { 'key' : 'ea604738811bdb8635a505bed55dd244', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} }; </script><script src="https://bauval.org/22/ea/60/ea604738811bdb8635a505bed55dd244.js"></script>
-    <!-- Monetag In-Page Push (Banner) zone 12577251, below content only. -->
-    <script>(function(s){s.dataset.zone='12577251',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
-  </div>
 
   <section class="band">
     <div class="panel">
@@ -274,6 +292,15 @@ img{filter:grayscale(35%)}
       </ul>
     </div>
   </section>
+
+  <!-- Adsterra below content only: Native 33121414 + Banner 33121415. No popup/push/popunder. -->
+  <div class="ad-slot" id="adSlot">
+    <script async="async" data-cfasync="false" src="https://bauval.org/21/1a/64/211a648f2bf9a3d9abccb2e16b8b1ee7.js"></script><div id="container-211a648f2bf9a3d9abccb2e16b8b1ee7"></div>
+    <script> atOptions = { 'key' : 'ea604738811bdb8635a505bed55dd244', 'format' : 'iframe', 'height' : 250, 'width' : 300, 'params' : {} }; </script><script src="https://bauval.org/22/ea/60/ea604738811bdb8635a505bed55dd244.js"></script>
+    <!-- Monetag In-Page Push (Banner) zone 12577251, below content only. -->
+    <script>(function(s){s.dataset.zone='12577251',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+  </div>
+
 </main>
 
 <footer>
