@@ -165,6 +165,17 @@ footer li{list-style:none;padding:4px 0;font-size:.92rem}
 
 @media(max-width:980px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.band{grid-template-columns:1fr}footer .wrap{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.grid{grid-template-columns:1fr}.lead{min-height:340px}.lead-body{padding:20px}footer .wrap{grid-template-columns:1fr}.toolbar h2.section-title{width:100%}.search{flex:1 1 100%}}
+
+/* Newspaper redesign: simple, black & white, one accent */
+:root{--navy:#111;--navy2:#111;--ink:#111;--muted:#555;--line:#bbb;--paper:#fdfdfa;--card:#fff;--gold:#111;--red:#8b1a1a;--blue:#111;--radius:2px;--shadow:none}
+html[data-theme="dark"]{--ink:#eee;--muted:#aaa;--line:#444;--paper:#111;--card:#181818;--shadow:none}
+body{font-family:Georgia,'Times New Roman',serif}
+.topbar{background:#111;color:#ddd}.topbar b{color:#fff}
+h1,h2,h3,.lead h2{font-family:'Playfair Display',Georgia,serif}
+.card,.side-card,.lead{border:1px solid var(--line);border-radius:2px;box-shadow:none}
+.kicker,.src{color:var(--red);letter-spacing:.08em;text-transform:uppercase}
+button,.btn{border-radius:2px}
+img{filter:grayscale(35%)}
 </style>
 </head>
 <body>
@@ -315,6 +326,7 @@ const CATEGORY_KEYWORDS = {
 const CAT_LABEL = { politics:"Politics", economy:"Economy", climate:"Climate", culture:"Culture", sport:"Sport", technology:"Technology", general:"Europe" };
 const CAT_CLASS = { politics:"", economy:"gold", climate:"blue", culture:"gold", sport:"blue", technology:"blue", general:"" };
 
+const FALLBACK=[{"title": "Finland accuses Russia of new airspace violation, days after shooting down suspected missile", "desc": "Finland's defence ministry said a plane was monitored over the Gulf of Finland near Porvoo.", "link": "https://www.bbc.com/news/world/europe", "source": "BBC Europe", "date": "Sat, 26 Dec 2026 16:48:00 GMT", "image": ""}, {"title": "Ukraine accuses Russia of firing North Korean missiles at Kyiv power plant", "desc": "Kyiv says the strike targeted energy infrastructure as winter attacks continue.", "link": "https://www.euronews.com/news/europe", "source": "Euronews", "date": "Sat, 26 Dec 2026 15:00:00 GMT", "image": ""}, {"title": "UK warned immigration overhaul will leave country 'out of step' with Europe", "desc": "The International Rescue Committee says the reforms will put Britain outside the political mainstream.", "link": "https://www.theguardian.com/europe", "source": "The Guardian", "date": "Sat, 26 Dec 2026 14:00:00 GMT", "image": ""}, {"title": "Elections 2027: votes in over 40 countries to reshape world politics", "desc": "A look ahead at the elections that will shape Europe and the world next year.", "link": "https://www.euronews.com/news/europe", "source": "Euronews", "date": "Sat, 26 Dec 2026 12:00:00 GMT", "image": ""}, {"title": "Harry Potter streamed by 2.7m on day one as UK Christmas viewing falls", "desc": "Christmas television viewing fell again as streaming took the festive audience.", "link": "https://www.bbc.com/news/world/europe", "source": "BBC Europe", "date": "Sat, 26 Dec 2026 16:34:00 GMT", "image": ""}, {"title": "Serbia to elect new president after factory blast and political shift", "desc": "Radomir Sai\u010di\u0107 is the presidential candidate of the student-led movement.", "link": "https://www.euronews.com/news/europe", "source": "Euronews", "date": "Sat, 26 Dec 2026 10:00:00 GMT", "image": ""}, {"title": "At Turin's Molinette hospital a custom titanium jaw lets 18-year-old open his mouth", "desc": "Surgeons in Turin fitted a custom titanium jaw in a pioneering operation.", "link": "https://www.euronews.com/news/europe", "source": "Euronews", "date": "Sat, 26 Dec 2026 09:00:00 GMT", "image": ""}, {"title": "Boxing Day sales footfall down 11% year on year", "desc": "Shoppers stayed away from high streets on Boxing Day, data shows.", "link": "https://www.bbc.com/news/world/europe", "source": "BBC Europe", "date": "Sat, 26 Dec 2026 18:08:00 GMT", "image": ""}];
 let articles = [];
 let activeCat = "all";
 let visibleCount = 12;
@@ -386,9 +398,17 @@ async function fetchFeed(source) {
 
 async function loadNews(manual) {
   $("statusLine").textContent = manual ? "Refreshing headlines…" : "Connecting to European newsrooms…";
-  const results = await Promise.allSettled(SOURCES.map(fetchFeed));
-  const ok = results.filter(r => r.status === "fulfilled");
-  let all = ok.flatMap(r => r.value);
+  let all = [], ok = [];
+  try {
+    const r = await fetch("news.json?t=" + Date.now());
+    if (r.ok) { const j = await r.json(); all = (j.articles||[]).map(a=>({...a,date:a.date?new Date(a.date):null,cat:categorize(a.title,a.desc)})); if(all.length) ok=[1]; }
+  } catch(e) {}
+  if (!all.length) {
+    const results = await Promise.allSettled(SOURCES.map(fetchFeed));
+    ok = results.filter(r => r.status === "fulfilled");
+    all = ok.flatMap(r => r.value);
+  }
+  if (!all.length) { all = FALLBACK.map(a=>({...a,date:new Date(a.date),cat:categorize(a.title,a.desc)})); }
   const seen = new Set();
   all = all.filter(a => {
     const key = a.title.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
