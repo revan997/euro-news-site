@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Euro Today — Europe News, Updated Automatically Every Day</title>
+<meta name="description" content="Euro Today brings you the latest Europe news headlines — politics, economy, climate, culture, sport and technology — updated automatically throughout the day from trusted European publishers.">
+<link rel="canonical" href="https://euro-news.eu.cc/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Euro Today — Europe News, Updated Automatically">
+<meta property="og:description" content="The latest European headlines from trusted publishers, refreshed automatically every day.">
+<meta property="og:url" content="https://euro-news.eu.cc/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23071633'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23f5c518' stroke-width='4'/%3E%3Cpath d='M32 15v34M15 32h34' stroke='%23f5c518' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"Euro Today","url":"https://euro-news.eu.cc/","description":"Latest Europe news headlines updated automatically every day.","inLanguage":"en"}
+</script>
+<style>
+:root{
+  --navy:#071633; --navy2:#0b2450; --ink:#101828; --muted:#667085; --line:#e4e7ec;
+  --paper:#f7f5ef; --card:#ffffff; --gold:#f5c518; --red:#d92d20; --blue:#175cd3;
+  --radius:18px; --shadow:0 18px 45px rgba(7,22,51,.14);
+}
+html[data-theme="dark"]{
+  --ink:#eef2f7; --muted:#a7b3c4; --line:#24314d; --paper:#060d1f; --card:#0c1830;
+  --shadow:0 18px 45px rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.55;transition:background .3s,color .3s}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+button,input,select{font:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+
+/* Top bar */
+.topbar{background:var(--navy);color:#dbe6ff;font-size:.8rem}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:8px;padding-bottom:8px;flex-wrap:wrap}
+.clocks{display:flex;gap:18px;flex-wrap:wrap}
+.clocks b{color:#fff;font-variant-numeric:tabular-nums}
+.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#32d583;margin-right:6px;animation:pulse 1.6s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(50,213,131,.5)}70%{box-shadow:0 0 0 8px rgba(50,213,131,0)}100%{box-shadow:0 0 0 0 rgba(50,213,131,0)}}
+
+/* Header */
+header.masthead{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 62%,#123a7d 100%);color:#fff;position:relative;overflow:hidden}
+header.masthead::after{content:"";position:absolute;inset:0;background:radial-gradient(600px 240px at 85% -40px,rgba(245,197,24,.28),transparent 60%),radial-gradient(500px 220px at 8% 120%,rgba(23,92,211,.35),transparent 60%);pointer-events:none}
+.masthead-in{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:30px 0 24px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:14px}
+.logo-mark{width:58px;height:58px;border-radius:16px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;font-size:1.7rem}
+.logo h1{font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.2rem);font-weight:900;letter-spacing:.5px;line-height:1}
+.logo h1 span{color:var(--gold)}
+.logo p{color:#c7d6f5;font-size:.92rem;margin-top:4px}
+.mast-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;padding:10px 16px;border-radius:999px;cursor:pointer;font-weight:600;transition:.2s}
+.btn:hover{background:rgba(255,255,255,.18);transform:translateY(-1px)}
+.btn.gold{background:var(--gold);color:#1a1400;border-color:var(--gold)}
+.btn.gold:hover{background:#ffd83d}
+.updated{font-size:.82rem;color:#c7d6f5}
+
+/* Nav */
+nav.cats{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line);box-shadow:0 6px 20px rgba(7,22,51,.06)}
+nav.cats .wrap{display:flex;gap:6px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav.cats .wrap::-webkit-scrollbar{display:none}
+.cat-btn{white-space:nowrap;border:1px solid var(--line);background:transparent;color:var(--ink);padding:8px 16px;border-radius:999px;cursor:pointer;font-weight:600;font-size:.9rem;transition:.2s}
+.cat-btn:hover{border-color:var(--blue);color:var(--blue)}
+.cat-btn.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+/* Ticker */
+.ticker{background:var(--red);color:#fff;overflow:hidden;display:flex;align-items:stretch}
+.ticker-label{background:#7a271a;padding:9px 16px;font-weight:800;letter-spacing:1px;font-size:.8rem;display:flex;align-items:center;white-space:nowrap;z-index:1}
+.ticker-track{display:flex;align-items:center;overflow:hidden;flex:1}
+.ticker-move{display:inline-flex;gap:56px;white-space:nowrap;padding-left:24px;animation:tick 70s linear infinite;font-weight:600;font-size:.92rem}
+.ticker:hover .ticker-move{animation-play-state:paused}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1.9fr 1fr;gap:22px;margin:28px 0 8px}
+.lead{position:relative;border-radius:22px;overflow:hidden;min-height:440px;box-shadow:var(--shadow);background:linear-gradient(140deg,#123a7d,#071633);color:#fff;display:flex;align-items:flex-end}
+.lead img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92}
+.lead::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,22,51,.05) 30%,rgba(7,22,51,.92) 88%)}
+.lead-body{position:relative;z-index:1;padding:30px}
+.kicker{display:inline-block;background:var(--red);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:1.2px;padding:5px 11px;border-radius:999px;text-transform:uppercase;margin-bottom:12px}
+.kicker.blue{background:var(--blue)} .kicker.gold{background:var(--gold);color:#1a1400}
+.lead h2{font-family:'Playfair Display',serif;font-size:clamp(1.7rem,3.6vw,2.7rem);line-height:1.14;font-weight:800}
+.lead h2 a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px}
+.lead p{color:#dbe6ff;margin-top:10px;max-width:640px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.meta{display:flex;gap:12px;flex-wrap:wrap;font-size:.82rem;color:var(--muted);margin-top:12px;align-items:center}
+.lead .meta{color:#b9cdf2}
+.meta .src{font-weight:800;color:var(--blue)}
+.lead .meta .src{color:var(--gold)}
+.side{display:flex;flex-direction:column;gap:14px}
+.side-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:0 8px 24px rgba(7,22,51,.06);transition:.2s;flex:1}
+.side-card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.side-card h3{font-family:'Playfair Display',serif;font-size:1.13rem;line-height:1.3}
+.side-card h3 a:hover{color:var(--blue)}
+.side-card .rank{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:900;color:var(--gold);-webkit-text-stroke:1px #b8860b;line-height:1}
+
+/* Toolbar */
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:26px 0 6px}
+.toolbar h2.section-title{font-family:'Playfair Display',serif;font-size:1.8rem;font-weight:900;margin-right:auto}
+.section-title span{color:var(--red)}
+.search{flex:0 1 320px;position:relative}
+.search input{width:100%;padding:12px 16px 12px 42px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);outline:none}
+.search input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(23,92,211,.18)}
+.search::before{content:"🔎";position:absolute;left:15px;top:50%;transform:translateY(-50%);font-size:.9rem}
+select.source{padding:12px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.status{font-size:.85rem;color:var(--muted);margin:8px 0 0}
+
+/* Grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin:20px 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:0 8px 24px rgba(7,22,51,.06);transition:.25s;display:flex;flex-direction:column}
+.card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.card .thumb{aspect-ratio:16/9;overflow:hidden;background:linear-gradient(135deg,#123a7d,#175cd3);position:relative}
+.card .thumb img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.card:hover .thumb img{transform:scale(1.06)}
+.thumb-fallback{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.9);font-family:'Playfair Display',serif;font-size:2.4rem;font-weight:900}
+.card-body{padding:18px;display:flex;flex-direction:column;flex:1}
+.card h3{font-family:'Playfair Display',serif;font-size:1.22rem;line-height:1.32}
+.card h3 a:hover{color:var(--blue)}
+.card p{color:var(--muted);font-size:.92rem;margin-top:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:1}
+.read-more{margin-top:14px;font-weight:700;color:var(--blue);font-size:.9rem}
+.read-more:hover{text-decoration:underline}
+.load-wrap{text-align:center;margin:26px 0 6px}
+.btn-dark{background:var(--navy);color:#fff;border:1px solid var(--navy);padding:13px 30px;border-radius:999px;cursor:pointer;font-weight:700;transition:.2s}
+.btn-dark:hover{background:var(--navy2);transform:translateY(-1px)}
+
+/* Weather + briefing */
+.band{display:grid;grid-template-columns:1.4fr 1fr;gap:22px;margin:34px 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 8px 24px rgba(7,22,51,.06)}
+.panel h2{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:900;margin-bottom:6px}
+.panel .sub{color:var(--muted);font-size:.9rem;margin-bottom:16px}
+.weather-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:12px}
+.wx{background:linear-gradient(150deg,var(--navy),#123a7d);color:#fff;border-radius:16px;padding:16px 12px;text-align:center}
+.wx .city{font-weight:700;font-size:.88rem}
+.wx .icon{font-size:1.8rem;margin:6px 0}
+.wx .temp{font-family:'Playfair Display',serif;font-size:1.5rem;font-weight:800}
+.briefing{background:linear-gradient(150deg,var(--navy) 0%,#123a7d 100%);color:#fff;border:none;position:relative;overflow:hidden}
+.briefing::after{content:"🇪🇺";position:absolute;right:-8px;bottom:-26px;font-size:7rem;opacity:.16}
+.briefing .sub{color:#c7d6f5}
+.briefing ul{list-style:none;position:relative;z-index:1}
+.briefing li{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:.94rem}
+.briefing li:last-child{border-bottom:none}
+.briefing li b{color:var(--gold)}
+
+/* Ad slot (below content only) */
+.ad-slot{margin:30px auto;max-width:970px;border:1px dashed var(--line);border-radius:16px;padding:26px;text-align:center;color:var(--muted);font-size:.85rem;background:var(--card)}
+
+/* States */
+.skeleton{border-radius:var(--radius);min-height:320px;background:linear-gradient(100deg,var(--line) 40%,var(--card) 50%,var(--line) 60%);background-size:200% 100%;animation:shimmer 1.4s infinite}
+@keyframes shimmer{from{background-position:180% 0}to{background-position:-20% 0}}
+.empty{grid-column:1/-1;text-align:center;padding:56px 20px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);color:var(--muted)}
+.empty .big{font-size:2.6rem;margin-bottom:10px}
+
+footer{background:var(--navy);color:#c7d6f5;margin-top:44px}
+footer .wrap{padding-top:36px;padding-bottom:30px;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+footer h4{color:#fff;font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:10px}
+footer a:hover{color:var(--gold)}
+footer li{list-style:none;padding:4px 0;font-size:.92rem}
+.copy{border-top:1px solid rgba(255,255,255,.15);padding:16px 0;font-size:.82rem;text-align:center}
+#toTop{position:fixed;right:20px;bottom:20px;width:48px;height:48px;border-radius:50%;border:none;background:var(--navy);color:#fff;font-size:1.2rem;cursor:pointer;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:60}
+#toTop.show{opacity:1;pointer-events:auto}
+
+@media(max-width:980px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.band{grid-template-columns:1fr}footer .wrap{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.lead{min-height:340px}.lead-body{padding:20px}footer .wrap{grid-template-columns:1fr}.toolbar h2.section-title{width:100%}.search{flex:1 1 100%}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div><span class="live-dot"></span><span id="todayLine">Loading today's date…</span></div>
+    <div class="clocks" aria-label="European capital clocks">
+      <span>London <b id="clockLondon">--:--</b></span>
+      <span>Paris <b id="clockParis">--:--</b></span>
+      <span>Berlin <b id="clockBerlin">--:--</b></span>
+      <span>Athens <b id="clockAthens">--:--</b></span>
+    </div>
+  </div>
+</div>
+
+<header class="masthead">
+  <div class="wrap masthead-in">
+    <div class="logo">
+      <div class="logo-mark" aria-hidden="true">🌍</div>
+      <div>
+        <h1>EURO <span>TODAY</span></h1>
+        <p>Europe's headlines, refreshed automatically — every day, all day.</p>
+      </div>
+    </div>
+    <div>
+      <div class="mast-actions">
+        <button class="btn gold" id="refreshBtn" type="button">↻ Refresh news</button>
+        <button class="btn" id="themeBtn" type="button" aria-label="Toggle dark mode">🌙 Dark</button>
+      </div>
+      <p class="updated" id="updatedLine" style="margin-top:8px;text-align:right">Fetching the latest headlines…</p>
+    </div>
+  </div>
+</header>
+
+<nav class="cats" aria-label="News categories">
+  <div class="wrap" id="catNav">
+    <button class="cat-btn active" data-cat="all" type="button">📰 Top Stories</button>
+    <button class="cat-btn" data-cat="politics" type="button">🏛️ Politics</button>
+    <button class="cat-btn" data-cat="economy" type="button">💶 Economy</button>
+    <button class="cat-btn" data-cat="climate" type="button">🌿 Climate</button>
+    <button class="cat-btn" data-cat="culture" type="button">🎭 Culture</button>
+    <button class="cat-btn" data-cat="sport" type="button">⚽ Sport</button>
+    <button class="cat-btn" data-cat="technology" type="button">🤖 Technology</button>
+  </div>
+</nav>
+
+<div class="ticker" aria-label="Latest headlines ticker">
+  <div class="ticker-label">⚡ LATEST</div>
+  <div class="ticker-track"><div class="ticker-move" id="tickerMove"><span>Loading the latest European headlines…</span></div></div>
+</div>
+
+<main class="wrap">
+  <section class="hero" id="hero" aria-label="Top story">
+    <div class="skeleton"></div>
+    <div class="side"><div class="skeleton" style="min-height:100px"></div><div class="skeleton" style="min-height:100px"></div><div class="skeleton" style="min-height:100px"></div></div>
+  </section>
+
+  <div class="toolbar">
+    <h2 class="section-title" id="gridTitle">Latest <span>Headlines</span></h2>
+    <div class="search"><input id="searchInput" type="search" placeholder="Search headlines…" aria-label="Search headlines"></div>
+    <select class="source" id="sourceSelect" aria-label="Filter by source">
+      <option value="all">All sources</option>
+    </select>
+  </div>
+  <p class="status" id="statusLine">Connecting to European newsrooms…</p>
+
+  <section class="grid" id="newsGrid" aria-label="News articles">
+    <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+    <div class="skeleton"></div><div class="skeleton"></div><div class="skeleton"></div>
+  </section>
+  <div class="load-wrap"><button class="btn-dark" id="loadMoreBtn" type="button" hidden>Load more stories</button></div>
+
+  <!-- Ad slot: Monetag / Adsterra banner or native unit goes here, below content only. No popup/push/popunder. -->
+  <div class="ad-slot" id="adSlot">Advertisement</div>
+
+  <section class="band">
+    <div class="panel">
+      <h2>🌤️ Weather in the Capitals</h2>
+      <p class="sub">Live conditions across Europe, updated automatically.</p>
+      <div class="weather-grid" id="weatherGrid"><p class="sub">Loading weather…</p></div>
+    </div>
+    <div class="panel briefing">
+      <h2>🇪🇺 The Daily Briefing</h2>
+      <p class="sub">How Euro Today stays fresh — no editors asleep at the wheel.</p>
+      <ul>
+        <li><b>Auto-updated</b> — headlines refresh every 30 minutes, around the clock.</li>
+        <li><b>Trusted sources</b> — Euronews, BBC Europe, The Guardian, DW and Politico Europe.</li>
+        <li><b>Read the original</b> — every story links straight to the publisher.</li>
+        <li><b>Free forever</b> — no paywall, no account, no newsletter trap.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <h4>EURO TODAY</h4>
+      <p style="font-size:.92rem">A daily window on Europe: politics, economy, climate, culture, sport and technology — gathered automatically from trusted European publishers and refreshed throughout the day.</p>
+    </div>
+    <div>
+      <h4>Sections</h4>
+      <ul>
+        <li><a href="#" data-cat-link="politics">Politics</a></li>
+        <li><a href="#" data-cat-link="economy">Economy</a></li>
+        <li><a href="#" data-cat-link="climate">Climate</a></li>
+        <li><a href="#" data-cat-link="culture">Culture</a></li>
+        <li><a href="#" data-cat-link="sport">Sport</a></li>
+        <li><a href="#" data-cat-link="technology">Technology</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>About</h4>
+      <ul>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="terms.html">Terms of Use</a></li>
+        <li>Headlines &amp; images belong to their publishers.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="copy">© <span id="year"></span> Euro Today · euro-news.eu.cc · Headlines refresh automatically; always read the full story at the original publisher.</div>
+</footer>
+
+<button id="toTop" type="button" aria-label="Back to top">↑</button>
+
+<script>
+"use strict";
+const SOURCES = [
+  { name: "Euronews",        url: "https://www.euronews.com/rss?format=mrss&level=vertical&name=news" },
+  { name: "BBC Europe",      url: "https://feeds.bbci.co.uk/news/world/europe/rss.xml" },
+  { name: "The Guardian",    url: "https://www.theguardian.com/europe/rss" },
+  { name: "DW Europe",       url: "https://rss.dw.com/rdf/rss-en-eu" },
+  { name: "Politico Europe", url: "https://www.politico.eu/feed/" }
+];
+const PROXIES = [
+  u => "https://api.allorigins.win/raw?url=" + encodeURIComponent(u),
+  u => "https://corsproxy.io/?url=" + encodeURIComponent(u)
+];
+const CATEGORY_KEYWORDS = {
+  politics:   ["eu ","european union","brussels","parliament","election","minister","president","summit","nato","ukraine","russia","government","vote","party","commission","council","war","peace","border","migration","sanction"],
+  economy:    ["economy","economic","euro","inflation","market","trade","bank","ecb","growth","jobs","unemployment","energy price","gas price","budget","tax","business","industry","tariff"],
+  climate:    ["climate","weather","storm","flood","heatwave","wildfire","emission","green","environment","drought","snow","rain","temperature"],
+  culture:    ["culture","film","music","art","festival","museum","book","theatre","theater","fashion","food","travel","heritage","eurovision"],
+  sport:      ["football","champions league","olympic","tennis","formula","f1","sport","goal","match","league","cup","athlete","cycling","tour de france"],
+  technology: ["technology","tech","ai ","artificial intelligence","digital","internet","cyber","space","rocket","satellite","startup","chip","robot"]
+};
+const CAT_LABEL = { politics:"Politics", economy:"Economy", climate:"Climate", culture:"Culture", sport:"Sport", technology:"Technology", general:"Europe" };
+const CAT_CLASS = { politics:"", economy:"gold", climate:"blue", culture:"gold", sport:"blue", technology:"blue", general:"" };
+
+let articles = [];
+let activeCat = "all";
+let visibleCount = 12;
+const PAGE = 12;
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s || "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const stripHtml = s => { const d = document.createElement("div"); d.innerHTML = s || ""; return (d.textContent || "").replace(/\s+/g, " ").trim(); };
+
+function categorize(title, desc) {
+  const text = (" " + title + " " + desc + " ").toLowerCase();
+  let best = "general", bestScore = 0;
+  for (const [cat, words] of Object.entries(CATEGORY_KEYWORDS)) {
+    let score = 0;
+    for (const w of words) if (text.includes(w)) score++;
+    if (score > bestScore) { bestScore = score; best = cat; }
+  }
+  return best;
+}
+function timeAgo(date) {
+  if (!date || isNaN(date)) return "";
+  const mins = Math.max(1, Math.round((Date.now() - date.getTime()) / 60000));
+  if (mins < 60) return mins + " min ago";
+  const hrs = Math.round(mins / 60);
+  if (hrs < 24) return hrs + (hrs === 1 ? " hour ago" : " hours ago");
+  const days = Math.round(hrs / 24);
+  return days + (days === 1 ? " day ago" : " days ago");
+}
+function pickImage(item, descHtml) {
+  const media = item.getElementsByTagName("media:content")[0] || item.getElementsByTagName("media:thumbnail")[0];
+  if (media && media.getAttribute("url")) return media.getAttribute("url");
+  const enc = item.getElementsByTagName("enclosure")[0];
+  if (enc && enc.getAttribute("url") && /image/.test(enc.getAttribute("type") || "image")) return enc.getAttribute("url");
+  const m = /<img[^>]+src=["']([^"']+)["']/i.exec(descHtml || "");
+  return m ? m[1] : "";
+}
+async function fetchFeed(source) {
+  let lastErr = null;
+  for (const proxy of PROXIES) {
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 12000);
+      const res = await fetch(proxy(source.url), { signal: ctrl.signal });
+      clearTimeout(timer);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const text = await res.text();
+      const xml = new DOMParser().parseFromString(text, "text/xml");
+      const items = Array.from(xml.getElementsByTagName("item"));
+      if (!items.length) throw new Error("empty feed");
+      return items.slice(0, 25).map(item => {
+        const get = tag => { const el = item.getElementsByTagName(tag)[0]; return el ? el.textContent.trim() : ""; };
+        const title = stripHtml(get("title"));
+        const descHtml = get("description");
+        const desc = stripHtml(descHtml).slice(0, 280);
+        const date = new Date(get("pubDate") || get("dc:date"));
+        return {
+          title, desc,
+          link: get("link"),
+          source: source.name,
+          date: isNaN(date) ? null : date,
+          image: pickImage(item, descHtml),
+          cat: categorize(title, desc)
+        };
+      }).filter(a => a.title && a.link);
+    } catch (e) { lastErr = e; }
+  }
+  throw lastErr || new Error("feed failed");
+}
+
+async function loadNews(manual) {
+  $("statusLine").textContent = manual ? "Refreshing headlines…" : "Connecting to European newsrooms…";
+  const results = await Promise.allSettled(SOURCES.map(fetchFeed));
+  const ok = results.filter(r => r.status === "fulfilled");
+  let all = ok.flatMap(r => r.value);
+  const seen = new Set();
+  all = all.filter(a => {
+    const key = a.title.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+    if (seen.has(key)) return false;
+    seen.add(key); return true;
+  });
+  all.sort((a, b) => (b.date || 0) - (a.date || 0));
+  articles = all.slice(0, 80);
+
+  const now = new Date();
+  $("updatedLine").textContent = articles.length
+    ? "Updated " + now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + " · auto-refresh every 30 min"
+    : "Could not reach the newsrooms just now.";
+  $("statusLine").textContent = articles.length
+    ? articles.length + " stories from " + ok.length + " of " + SOURCES.length + " sources · newest first"
+    : "No headlines loaded. Check your connection and press Refresh news.";
+
+  const sel = $("sourceSelect");
+  const current = sel.value;
+  sel.innerHTML = '<option value="all">All sources</option>' +
+    [...new Set(articles.map(a => a.source))].map(s => '<option value="' + esc(s) + '">' + esc(s) + "</option>").join("");
+  sel.value = [...sel.options].some(o => o.value === current) ? current : "all";
+
+  renderAll();
+}
+
+function filtered() {
+  const q = $("searchInput").value.trim().toLowerCase();
+  const src = $("sourceSelect").value;
+  return articles.filter(a =>
+    (activeCat === "all" || a.cat === activeCat) &&
+    (src === "all" || a.source === src) &&
+    (!q || (a.title + " " + a.desc).toLowerCase().includes(q))
+  );
+}
+function metaHtml(a) {
+  return '<div class="meta"><span class="src">' + esc(a.source) + "</span>" +
+    (a.date ? "<span>🕐 " + esc(timeAgo(a.date)) + "</span>" : "") +
+    "<span>" + esc(CAT_LABEL[a.cat]) + "</span></div>";
+}
+function renderHero() {
+  const hero = $("hero");
+  if (!articles.length) {
+    hero.innerHTML = '<div class="empty" style="grid-column:1/-1"><div class="big">🗞️</div><h3>Headlines are on their way</h3><p>We could not load the feeds right now. Press “Refresh news” to try again.</p></div>';
+    return;
+  }
+  const lead = articles.find(a => a.image) || articles[0];
+  const side = articles.filter(a => a !== lead).slice(0, 4);
+  hero.innerHTML =
+    '<article class="lead">' +
+      (lead.image ? '<img src="' + esc(lead.image) + '" alt="" loading="eager" onerror="this.remove()">' : "") +
+      '<div class="lead-body"><span class="kicker">Top Story · ' + esc(CAT_LABEL[lead.cat]) + "</span>" +
+      '<h2><a href="' + esc(lead.link) + '" target="_blank" rel="noopener">' + esc(lead.title) + "</a></h2>" +
+      (lead.desc ? "<p>" + esc(lead.desc) + "</p>" : "") + metaHtml(lead) + "</div></article>" +
+    '<div class="side">' + side.map((a, i) =>
+      '<article class="side-card"><div class="rank">' + (i + 2) + "</div>" +
+      '<h3><a href="' + esc(a.link) + '" target="_blank" rel="noopener">' + esc(a.title) + "</a></h3>" +
+      metaHtml(a) + "</article>").join("") + "</div>";
+}
+function renderTicker() {
+  const items = articles.slice(0, 12);
+  if (!items.length) return;
+  const html = items.map(a => '<a href="' + esc(a.link) + '" target="_blank" rel="noopener">' + esc(a.title) + "</a>").join("");
+  $("tickerMove").innerHTML = html + html;
+}
+function renderGrid() {
+  const list = filtered();
+  const grid = $("newsGrid");
+  $("gridTitle").innerHTML = activeCat === "all"
+    ? 'Latest <span>Headlines</span>'
+    : esc(CAT_LABEL[activeCat]) + ' <span>News</span>';
+  if (!list.length) {
+    grid.innerHTML = '<div class="empty"><div class="big">🔍</div><h3>No stories match</h3><p>Try another category, source or search term.</p></div>';
+    $("loadMoreBtn").hidden = true;
+    return;
+  }
+  grid.innerHTML = list.slice(0, visibleCount).map(a =>
+    '<article class="card"><div class="thumb">' +
+      '<div class="thumb-fallback">EU</div>' +
+      (a.image ? '<img src="' + esc(a.image) + '" alt="" loading="lazy" onerror="this.remove()">' : "") +
+    '</div><div class="card-body">' +
+      '<span class="kicker ' + CAT_CLASS[a.cat] + '" style="align-self:flex-start">' + esc(CAT_LABEL[a.cat]) + "</span>" +
+      '<h3><a href="' + esc(a.link) + '" target="_blank" rel="noopener">' + esc(a.title) + "</a></h3>" +
+      (a.desc ? "<p>" + esc(a.desc) + "</p>" : "<p></p>") +
+      metaHtml(a) +
+      '<a class="read-more" href="' + esc(a.link) + '" target="_blank" rel="noopener">Read at ' + esc(a.source) + " →</a>" +
+    "</div></article>").join("");
+  $("loadMoreBtn").hidden = list.length <= visibleCount;
+}
+function renderAll() { renderHero(); renderTicker(); renderGrid(); }
+
+/* Category nav */
+function setCategory(cat) {
+  activeCat = cat; visibleCount = PAGE;
+  document.querySelectorAll(".cat-btn").forEach(b => b.classList.toggle("active", b.dataset.cat === cat));
+  renderGrid();
+}
+$("catNav").addEventListener("click", e => {
+  const btn = e.target.closest(".cat-btn");
+  if (btn) setCategory(btn.dataset.cat);
+});
+document.querySelectorAll("[data-cat-link]").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault(); setCategory(a.dataset.catLink); window.scrollTo({ top: 0, behavior: "smooth" });
+}));
+$("searchInput").addEventListener("input", () => { visibleCount = PAGE; renderGrid(); });
+$("sourceSelect").addEventListener("change", () => { visibleCount = PAGE; renderGrid(); });
+$("loadMoreBtn").addEventListener("click", () => { visibleCount += PAGE; renderGrid(); });
+$("refreshBtn").addEventListener("click", () => loadNews(true));
+
+/* Theme */
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  $("themeBtn").textContent = t === "dark" ? "☀️ Light" : "🌙 Dark";
+  try { localStorage.setItem("eurotoday-theme", t); } catch (e) {}
+}
+let savedTheme = "light";
+try { savedTheme = localStorage.getItem("eurotoday-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"); } catch (e) {}
+applyTheme(savedTheme);
+$("themeBtn").addEventListener("click", () =>
+  applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
+
+/* Clocks + date */
+function tickClocks() {
+  const fmt = tz => new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: tz });
+  $("clockLondon").textContent = fmt("Europe/London");
+  $("clockParis").textContent = fmt("Europe/Paris");
+  $("clockBerlin").textContent = fmt("Europe/Berlin");
+  $("clockAthens").textContent = fmt("Europe/Athens");
+  $("todayLine").textContent = new Date().toLocaleDateString("en-GB",
+    { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+}
+tickClocks(); setInterval(tickClocks, 30000);
+$("year").textContent = new Date().getFullYear();
+
+/* Weather — Open-Meteo, free, no API key */
+const CAPITALS = [
+  ["London", 51.51, -0.13], ["Paris", 48.85, 2.35], ["Berlin", 52.52, 13.41],
+  ["Rome", 41.90, 12.50], ["Madrid", 40.42, -3.70], ["Warsaw", 52.23, 21.01]
+];
+const WX_ICON = c => c === 0 ? "☀️" : c <= 2 ? "🌤️" : c === 3 ? "☁️" : c <= 48 ? "🌫️" :
+  c <= 57 ? "🌦️" : c <= 67 ? "🌧️" : c <= 77 ? "❄️" : c <= 82 ? "🌧️" : c <= 86 ? "🌨️" : "⛈️";
+async function loadWeather() {
+  try {
+    const cards = await Promise.all(CAPITALS.map(async ([city, lat, lon]) => {
+      const res = await fetch("https://api.open-meteo.com/v1/forecast?latitude=" + lat +
+        "&longitude=" + lon + "&current=temperature_2m,weather_code");
+      if (!res.ok) throw new Error("wx");
+      const j = await res.json();
+      return '<div class="wx"><div class="city">' + city + '</div><div class="icon">' +
+        WX_ICON(j.current.weather_code) + '</div><div class="temp">' +
+        Math.round(j.current.temperature_2m) + "°C</div></div>";
+    }));
+    $("weatherGrid").innerHTML = cards.join("");
+  } catch (e) {
+    $("weatherGrid").innerHTML = '<p class="sub">Weather is unavailable right now.</p>';
+  }
+}
+
+/* Back to top */
+addEventListener("scroll", () => $("toTop").classList.toggle("show", scrollY > 700), { passive: true });
+$("toTop").addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+
+loadNews(false);
+loadWeather();
+setInterval(() => loadNews(false), 30 * 60 * 1000);
+setInterval(loadWeather, 60 * 60 * 1000);
+</script>
+</body>
+</html>

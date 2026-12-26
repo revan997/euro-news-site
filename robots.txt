@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://euro-news.eu.cc/sitemap.xml
